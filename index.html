@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAMA YCWC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        .parallax-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        .parallax-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .parallax-image.active {
+            opacity: 1;
+        }
+
+        .parallax-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .content {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #d4af37, #f4e5c2, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            animation: fadeInDown 1s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-button {
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #fff;
+            background: rgba(212, 175, 55, 0.15);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .glass-button:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: rgba(212, 175, 55, 0.8);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .glass-button:active {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                width: 100px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+                margin-bottom: 40px;
+            }
+
+            .glass-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="parallax-container" id="parallaxContainer">
+        <div class="parallax-image active" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80');"></div>
+        <div class="parallax-image" style="background-image: url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1920&q=80');"></div>
+        <div class="parallax-image" style="background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1920&q=80');"></div>
+        <div class="parallax-image" style="background-image: url('https://images.unsplash.com/photo-1676277791608-ac52b84df556?w=1920&q=80');"></div>
+        <div class="parallax-image" style="background-image: url('https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=1920&q=80');"></div>
+    </div>
+
+    <div class="content">
+        <img src="https://raw.githubusercontent.com/stamajogja/stamayk/main/icons/1.png" alt="STAMA YCWC Logo" class="logo">
+        <h1 class="title">STAMA YCWC</h1>
+        <div class="button-container">
+            <a href="#" class="glass-button" id="button1">MATERI 1</a>
+            <a href="#" class="glass-button" id="button2">MATERI 2 (on progress)</a>
+            <a href="#" class="glass-button" id="button3">MATERI 3 (on progress)</a>
+            <a href="#" class="glass-button" id="button4">MATERI 4 (on progress)</a>
+            <a href="#" class="glass-button" id="button5">MATERI 5 (on progress)</a>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CUSTOMIZE YOUR BUTTON LINKS HERE
+        // ============================================
+        const buttonLinks = {
+            button1: 'https://docs.google.com/document/d/14iqkv1fs8V9O0cg0I7Zfkd-g0h4Zb3EV7OdfeAnlR7Q/edit?usp=sharing',
+            button2: 'https://example.com/link2',
+            button3: 'https://example.com/link3',
+            button4: 'https://example.com/link4',
+            button5: 'https://example.com/link5'
+        };
+
+        // Apply the links to buttons
+        Object.keys(buttonLinks).forEach(buttonId => {
+            const button = document.getElementById(buttonId);
+            if (button) {
+                button.href = buttonLinks[buttonId];
+            }
+        });
+
+        // Parallax carousel functionality
+        const images = document.querySelectorAll('.parallax-image');
+        let currentIndex = 0;
+        let scrollY = 0;
+
+        // Change background image every 5 seconds
+        setInterval(() => {
+            images[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % images.length;
+            images[currentIndex].classList.add('active');
+        }, 5000);
+
+        // Subtle parallax scroll effect
+        window.addEventListener('scroll', () => {
+            scrollY = window.pageYOffset;
+            const activeImage = document.querySelector('.parallax-image.active');
+            if (activeImage) {
+                activeImage.style.transform = `translateY(${scrollY * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
